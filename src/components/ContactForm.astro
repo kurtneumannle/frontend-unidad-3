@@ -1,0 +1,99 @@
+---
+interface Props {
+  servicioInicial?: string;
+}
+const { servicioInicial = '' } = Astro.props;
+
+const servicios = [
+  { value: 'diagnostico', label: 'Diagnóstico Empresarial' },
+  { value: 'asesoria', label: 'Asesoría en Gestión' },
+  { value: 'talleres', label: 'Talleres Especializados' },
+  { value: 'plan-mejora', label: 'Plan de Mejora' },
+  { value: 'vinculacion', label: 'Vinculación Empresarial' },
+  { value: 'herramientas-digitales', label: 'Herramientas Digitales' },
+];
+---
+<form id="contactForm" class="bg-white border rounded-3 shadow-sm p-4 p-md-5" novalidate>
+  <div class="row g-3">
+    <div class="col-sm-6">
+      <label for="nombre" class="form-label fw-semibold small">Nombre</label>
+      <input type="text" class="form-control bg-light border-0" id="nombre" name="nombre" required placeholder="Tu nombre" />
+      <div class="invalid-feedback">Campo obligatorio.</div>
+    </div>
+    <div class="col-sm-6">
+      <label for="apellido" class="form-label fw-semibold small">Apellido</label>
+      <input type="text" class="form-control bg-light border-0" id="apellido" name="apellido" required placeholder="Tu apellido" />
+      <div class="invalid-feedback">Campo obligatorio.</div>
+    </div>
+    <div class="col-12">
+      <label for="email" class="form-label fw-semibold small">Correo electrónico</label>
+      <input type="email" class="form-control bg-light border-0" id="email" name="email" required placeholder="tu@email.com" />
+      <div class="invalid-feedback">Ingresa un correo válido.</div>
+    </div>
+    <div class="col-12">
+      <label for="telefono" class="form-label fw-semibold small">Teléfono</label>
+      <input type="tel" class="form-control bg-light border-0" id="telefono" name="telefono" placeholder="+56 9 1234 5678" />
+    </div>
+    <div class="col-12">
+      <label for="servicio" class="form-label fw-semibold small">Servicio de interés</label>
+      <select class="form-select bg-light border-0" id="servicio" name="servicio" required>
+        <option value="" disabled>Selecciona un servicio</option>
+        {servicios.map((s) => (
+          <option value={s.value} selected={s.value === servicioInicial}>{s.label}</option>
+        ))}
+      </select>
+      <div class="invalid-feedback">Selecciona un servicio.</div>
+    </div>
+    <div class="col-12">
+      <label for="mensaje" class="form-label fw-semibold small">Mensaje</label>
+      <textarea class="form-control bg-light border-0" id="mensaje" name="mensaje" rows="4" placeholder="Cuéntanos sobre tu negocio y qué necesitas..."></textarea>
+    </div>
+    <div class="col-12">
+      <button type="submit" class="btn btn-azul w-100">Enviar solicitud →</button>
+    </div>
+  </div>
+  <div id="formSuccess" class="alert alert-success mt-3 d-none" role="alert">
+    ¡Solicitud enviada! Te contactaremos pronto.
+  </div>
+</form>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const successMsg = document.getElementById('formSuccess')!;
+
+  // Prefill servicio from URL hash or data attribute
+  const params = new URLSearchParams(window.location.search);
+  const servicioParam = params.get('servicio');
+  if (servicioParam) {
+    const select = document.getElementById('servicio') as HTMLSelectElement;
+    select.value = servicioParam;
+  }
+
+  // Service card clicks → scroll to form + prefill
+  document.querySelectorAll('[data-servicio]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const servicio = (link as HTMLElement).dataset.servicio!;
+      const select = document.getElementById('servicio') as HTMLSelectElement;
+      select.value = servicio;
+    });
+  });
+
+  // Validation on submit
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.classList.add('was-validated');
+      return;
+    }
+
+    // Basic honeypot / anti-bot check (expandir con honeypot field en prod)
+    const email = (document.getElementById('email') as HTMLInputElement).value;
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+
+    successMsg.classList.remove('d-none');
+    form.reset();
+    form.classList.remove('was-validated');
+
+    setTimeout(() => successMsg.classList.add('d-none'), 5000);
+  });
+</script>

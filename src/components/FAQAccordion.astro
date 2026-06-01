@@ -1,0 +1,61 @@
+---
+interface FAQItem {
+  data: {
+    pregunta: string;
+  };
+  body: string;
+}
+
+interface Props {
+  items: FAQItem[];
+}
+
+const { items } = Astro.props;
+---
+<div class="accordion accordion-flush" id="faqAccordion">
+  {items.map((item, i) => (
+    <div class="accordion-item border-bottom">
+      <h2 class="accordion-header">
+        <button
+          class={`accordion-button ${i !== 0 ? 'collapsed' : ''} fw-semibold`}
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target={`#faq${i}`}
+          aria-expanded={i === 0 ? 'true' : 'false'}
+          aria-controls={`faq${i}`}
+        >
+          {item.data.pregunta}
+        </button>
+      </h2>
+      <div
+        id={`faq${i}`}
+        class={`accordion-collapse collapse ${i === 0 ? 'show' : ''}`}
+        data-bs-parent="#faqAccordion"
+      >
+        <div class="accordion-body text-muted-custom">
+          {item.body.trim()}
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
+
+<style is:global>
+  #faqAccordion .accordion-button {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    padding: 1.25rem 0;
+    box-shadow: none;
+  }
+  #faqAccordion .accordion-button:not(.collapsed) {
+    color: var(--azul);
+    background: transparent;
+  }
+  #faqAccordion .accordion-button::after {
+    background-color: var(--cyan-claro);
+    border-radius: 50%;
+  }
+  #faqAccordion .accordion-item {
+    border-color: #dfe6e9 !important;
+  }
+</style>

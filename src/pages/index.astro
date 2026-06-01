@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import TestimonialCarousel from '../components/TestimonialCarousel.astro';
+import FAQAccordion from '../components/FAQAccordion.astro';
+import ContactForm from '../components/ContactForm.astro';
+import { getCollection } from 'astro:content';
+
+const services = await getCollection('services');
+const testimonials = await getCollection('testimonials');
+const faqItems = await getCollection('faq');
+---
+<BaseLayout title="Centro de Negocios Santiago — SERCOTEC">
+  <Header />
+
+  <!-- ═══════ HERO ═══════ -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6 reveal">
+          <span class="section-label">Centro de Negocios Santiago · SERCOTEC</span>
+          <h1 class="display-4 fw-bold mt-2 mb-3" style="line-height:1.1;">
+            Hacemos crecer tu negocio
+            <span class="d-block text-cyan fs-4 mt-2 fw-normal" style="font-family:'Source Sans 3',sans-serif;">
+              Acompañamiento integral para micro y pequeñas empresas
+            </span>
+          </h1>
+          <p class="lead text-muted-custom mb-4">
+            Asesorías, diagnósticos, talleres y herramientas digitales para que tu empresa funcione mejor, crezca y se sostenga en el tiempo.
+          </p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#contacto" class="btn btn-azul">Solicitar asesoría →</a>
+            <a href="#servicios" class="btn btn-outline-azul">Ver servicios</a>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal" style="transition-delay:0.15s;">
+          <div class="position-relative">
+            <img
+              src="/images/banner-web.png"
+              alt="Centro de Negocios Santiago"
+              class="img-fluid rounded-4 shadow"
+              loading="eager"
+            />
+            <div class="position-absolute bottom-0 start-0 m-3 bg-white rounded-3 shadow p-3 d-flex align-items-center gap-2 d-none d-md-flex">
+              <div class="bg-cyan-claro rounded-circle d-flex align-items-center justify-content-center" style="width:40px;height:40px;font-size:1.2rem;">🏢</div>
+              <div>
+                <div class="fw-bold text-azul small mb-0">+2.000 emprendedores</div>
+                <div class="text-muted-custom small" style="font-size:0.7rem;">acompañados cada año</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ STATS ═══════ -->
+  <section class="bg-azul py-4">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3 reveal">
+          <div class="text-white display-6 fw-bold" style="font-family:'Fraunces',serif;">2.000+</div>
+          <div class="text-white-50 small mt-1">Emprendedores atendidos</div>
+        </div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:0.1s;">
+          <div class="text-white display-6 fw-bold" style="font-family:'Fraunces',serif;">85%</div>
+          <div class="text-white-50 small mt-1">Satisfacción clientes</div>
+        </div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:0.2s;">
+          <div class="text-white display-6 fw-bold" style="font-family:'Fraunces',serif;">150+</div>
+          <div class="text-white-50 small mt-1">Talleres realizados</div>
+        </div>
+        <div class="col-6 col-md-3 reveal" style="transition-delay:0.3s;">
+          <div class="text-white display-6 fw-bold" style="font-family:'Fraunces',serif;">5</div>
+          <div class="text-white-50 small mt-1">Años de experiencia</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ SERVICIOS ═══════ -->
+  <section id="servicios" class="py-5">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">Lo que hacemos</span>
+        <h2 class="display-6 fw-bold mt-2">Nuestros Servicios</h2>
+        <p class="text-muted-custom mx-auto" style="max-width:560px;">
+          Acompañamiento preventivo y correctivo para que tu negocio funcione, crezca y se sostenga.
+        </p>
+      </div>
+      <div class="row g-4">
+        {services.map((s, i) => (
+          <div class="col-sm-6 col-lg-4 reveal" style={`transition-delay:${i * 0.1}s;`}>
+            <ServiceCard
+              titulo={s.data.titulo}
+              icono={s.data.icono}
+              descripcion={s.data.descripcion}
+              servicioId={s.data.id}
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ NOSOTROS ═══════ -->
+  <section id="nosotros" class="py-5 bg-white">
+    <div class="container py-lg-4">
+      <div class="row align-items-center gy-5">
+        <div class="col-lg-6 reveal">
+          <div class="position-relative">
+            <img
+              src="/images/banner-web.png"
+              alt="Nuestro equipo"
+              class="img-fluid rounded-4 shadow"
+              loading="lazy"
+            />
+            <div class="position-absolute top-0 start-0 w-100 h-100 border border-3 border-info rounded-4 opacity-25 translate-middle" style="top:24px;left:24px;z-index:-1;"></div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal" style="transition-delay:0.15s;">
+          <span class="section-label">Quiénes somos</span>
+          <h2 class="display-6 fw-bold mt-2 mb-3">Centro de Negocios Santiago</h2>
+          <p class="text-muted-custom mb-3">
+            Somos una institución dedicada a ofrecer servicios integrales de apoyo y acompañamiento a las micro, pequeñas y medianas empresas de Santiago.
+          </p>
+          <p class="text-muted-custom mb-3">
+            Nuestro enfoque especializado en gestión, innovación y fortalecimiento de capacidades nos permite garantizar el correcto funcionamiento y sostenibilidad de los negocios de nuestros clientes.
+          </p>
+          <ul class="list-unstyled mt-4">
+            <li class="py-2 ps-4 position-relative">Acompañamiento preventivo y correctivo</li>
+            <li class="py-2 ps-4 position-relative">Asesorías en administración, finanzas y marketing</li>
+            <li class="py-2 ps-4 position-relative">Talleres especializados y seguimiento continuo</li>
+            <li class="py-2 ps-4 position-relative">Conexión con redes de apoyo y financiamiento</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ TESTIMONIOS ═══════ -->
+  <section id="testimonios" class="py-5 bg-cyan-claro">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">Testimonios</span>
+        <h2 class="display-6 fw-bold mt-2">Lo que dicen nuestros clientes</h2>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s;">
+        <TestimonialCarousel testimonios={testimonials} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FAQ ═══════ -->
+  <section id="faq" class="py-5 bg-white">
+    <div class="container py-lg-4">
+      <div class="text-center mb-5 reveal">
+        <span class="section-label">Preguntas frecuentes</span>
+        <h2 class="display-6 fw-bold mt-2">Resolvemos tus dudas</h2>
+      </div>
+      <div class="reveal" style="transition-delay:0.1s;">
+        <FAQAccordion items={faqItems} />
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACTO ═══════ -->
+  <section id="contacto" class="py-5">
+    <div class="container py-lg-4">
+      <div class="row gy-5 align-items-start">
+        <div class="col-lg-5 reveal">
+          <span class="section-label">Contacto</span>
+          <h2 class="display-6 fw-bold mt-2 mb-3">¿Listo para hacer crecer tu negocio?</h2>
+          <p class="text-muted-custom mb-4">
+            Completa el formulario y te contactaremos para agendar tu primera asesoría gratuita.
+          </p>
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="bg-cyan-claro rounded-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px;">📍</div>
+              <div>
+                <div class="fw-bold text-azul small">Dirección</div>
+                <div class="text-muted-custom">Manuel Rodríguez Sur 749, Santiago</div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start">
+              <div class="bg-cyan-claro rounded-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px;">📧</div>
+              <div>
+                <div class="fw-bold text-azul small">Correo</div>
+                <div class="text-muted-custom">centro.santiago@centrossercotec.cl</div>
+              </div>
+            </div>
+            <div class="d-flex gap-3 align-items-start">
+              <div class="bg-cyan-claro rounded-2 d-flex align-items-center justify-content-center flex-shrink-0" style="width:44px;height:44px;">🚇</div>
+              <div>
+                <div class="fw-bold text-azul small">Metro más cercano</div>
+                <div class="text-muted-custom">Estación Toesca (Línea 1)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-7 reveal" style="transition-delay:0.15s;">
+          <ContactForm />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Footer />
+</BaseLayout>
+
+<style is:global>
+  .bg-azul { background-color: var(--azul) !important; }
+
+  .hero-section {
+    padding: 4rem 0 5rem;
+    background: linear-gradient(135deg, #fff 0%, var(--cyan-claro) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-section::before {
+    content: '';
+    position: absolute;
+    top: -200px;
+    right: -200px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(62,164,201,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  ul.list-unstyled li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--cyan);
+    font-weight: 700;
+  }
+</style>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  reveals.forEach((el) => observer.observe(el));
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      const target = document.querySelector(link.getAttribute('href')!);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        // Close mobile nav if open
+        const navCollapse = document.getElementById('navContent');
+        if (navCollapse?.classList.contains('show')) {
+          const bsCollapse = bootstrap.Collapse.getOrCreateInstance(navCollapse);
+          bsCollapse.hide();
+        }
+      }
+    });
+  });
+</script>

@@ -1,0 +1,82 @@
+---
+interface Props {
+  activo?: string;
+}
+const { activo = '' } = Astro.props;
+
+const links = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#nosotros', label: 'Nosotros' },
+  { href: '#testimonios', label: 'Testimonios' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contacto', label: 'Contáctanos', cta: true },
+];
+---
+<header class="sticky-top bg-white border-bottom">
+  <nav class="navbar navbar-expand-lg py-3">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <img src="/images/logo.png" alt="Centro de Negocios Santiago" height="40" />
+      </a>
+      <button
+        class="navbar-toggler border-0"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navContent"
+        aria-controls="navContent"
+        aria-expanded="false"
+        aria-label="Abrir menú"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-end" id="navContent">
+        <ul class="navbar-nav align-items-lg-center gap-lg-3 mt-3 mt-lg-0">
+          {links.map((link) => (
+            <li class="nav-item">
+              <a
+                class={
+                  `nav-link fw-semibold px-2 ${link.cta ? '' : ''}`
+                  + (link.href === activo ? ' text-azul' : '')
+                }
+                href={link.href}
+                class:list={[link.cta && 'btn btn-azul ms-lg-2 px-3 py-2 text-white']}
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<style>
+  .nav-link:not(.btn) {
+    position: relative;
+    color: #2d3436;
+    transition: color 0.3s ease;
+  }
+  .nav-link:not(.btn)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 8px;
+    right: 8px;
+    height: 2px;
+    background: var(--azul);
+    border-radius: 1px;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+  }
+  .nav-link:not(.btn):hover {
+    color: var(--azul);
+  }
+  .nav-link:not(.btn):hover::after {
+    transform: scaleX(1);
+  }
+  .navbar-collapse.show .nav-link:not(.btn) {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+</style>

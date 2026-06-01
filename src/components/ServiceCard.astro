@@ -1,0 +1,55 @@
+---
+interface Props {
+  titulo: string;
+  icono: string;
+  descripcion: string;
+  servicioId: string;
+}
+
+const { titulo, icono, descripcion, servicioId } = Astro.props;
+---
+<div class="card h-100 border-0 shadow-sm service-card rounded-3 overflow-hidden">
+  <div class="service-card-bar"></div>
+  <div class="card-body p-4">
+    <div class="bg-cyan-claro rounded-2 d-inline-flex align-items-center justify-content-center mb-3" style="width:56px;height:56px;">
+      <img src={icono} alt="" style="width:28px;height:28px;object-fit:contain;" loading="lazy" />
+    </div>
+    <h3 class="h5 card-title mb-3 fw-semibold">{titulo}</h3>
+    <p class="card-text text-muted-custom mb-3">{descripcion}</p>
+    <a
+      href="/#contacto"
+      class="text-azul fw-bold text-decoration-none service-link"
+      data-servicio={servicioId}
+    >
+      Contáctanos
+      <span class="ms-1 transition-arrow">→</span>
+    </a>
+  </div>
+</div>
+
+<style>
+  .service-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 32px rgba(12, 108, 181, 0.12) !important;
+  }
+  .service-card-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--azul), var(--cyan));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+  .service-card:hover .service-card-bar {
+    transform: scaleX(1);
+  }
+  .service-link .transition-arrow {
+    display: inline-block;
+    transition: transform 0.3s ease;
+  }
+  .service-link:hover .transition-arrow {
+    transform: translateX(4px);
+  }
+</style>
